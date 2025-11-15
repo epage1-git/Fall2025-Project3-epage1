@@ -1,0 +1,13 @@
+﻿@model Fall2025_Project3_epage1.ViewModels.MovActDetailsVM
+
+<h2>Create Relationship</h2>
+
+<form asp-action="Create">
+    <label>Movie</label>
+    <select asp-for="MovID" class="form-control" asp-items="@(new SelectList(Model.Movies, "Id", "Title"))"></select>
+
+    <label>Actor</label>
+    <select asp-for="ActID" class="form-control" asp-items="@(new SelectList(Model.Actors, "Id", "Name"))"></select>
+
+    <button class="btn btn-primary mt-3">Create</button>
+</form>

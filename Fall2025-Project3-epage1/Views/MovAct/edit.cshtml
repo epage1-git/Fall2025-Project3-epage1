@@ -1,0 +1,16 @@
+﻿@model Fall2025_Project3_epage1.ViewModels.MovActDetailsVM
+
+<h2>Edit Movie-Actor Relationship</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <label>Movie</label>
+    <select asp-for="MovID" class="form-control" asp-items="@(new SelectList(Model.Movies, "Id", "Title"))"></select>
+
+    <label>Actor</label>
+    <select asp-for="ActID" class="form-control" asp-items="@(new SelectList(Model.Actors, "Id", "Name"))"></select>
+
+    <button class="btn btn-primary mt-3">Save</button>
+    <a asp-action="Index" class="btn btn-secondary mt-3">Cancel</a>
+</form>

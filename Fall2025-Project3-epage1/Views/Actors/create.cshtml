@@ -1,0 +1,22 @@
+﻿@model Fall2025_Project3_epage1.Models.Actors
+
+<h2>Add Actor</h2>
+
+<form asp-action="Create" enctype="multipart/form-data" method="post">
+    <label>Name</label>
+    <input asp-for="Name" class="form-control" />
+
+    <label>Gender</label>
+    <input asp-for="Gender" class="form-control" />
+
+    <label>Age</label>
+    <input asp-for="Age" class="form-control" />
+
+    <label>IMDB Link</label>
+    <input asp-for="IMDBlink" class="form-control" />
+
+    <label>Photo</label>
+    <input type="file" name="photoFile" class="form-control" />
+
+    <button class="btn btn-primary mt-3">Save</button>
+</form>

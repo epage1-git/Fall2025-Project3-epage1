@@ -1,0 +1,12 @@
+﻿@model Fall2025_Project3_epage1.Models.MovAct
+
+<h2>Movie-Actor Relationship Details</h2>
+
+<div class="mb-3">
+    <p><strong>Movie:</strong> @Model.Mov.Title</p>
+    <p><strong>Actor:</strong> @Model.Act.Name</p>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+<a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Delete</a>

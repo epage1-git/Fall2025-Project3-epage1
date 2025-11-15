@@ -1,0 +1,55 @@
+﻿@model List<Fall2025_Project3_epage1.Models.Movies>
+
+<h1>Movies</h1>
+
+<a class="btn btn-success mb-3" asp-action="Create">Add New Movie</a>
+
+<table class="table table-striped" id="moviesTable">
+    <thead>
+        <tr>
+            <th>Poster</th>
+            <th>Title</th>
+            <th>Genre</th>
+            <th>Year</th>
+            <th>IMDB Link</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var movie in Model)
+        {
+            <tr>
+                <td>
+                    @if (movie.Poster != null)
+                    {
+                        string imgBase64 = Convert.ToBase64String(movie.Poster);
+                        <img src="data:image/png;base64,@imgBase64" width="100" />
+                    }
+                    else
+                    {
+                        <em>No poster</em>
+                    }
+                </td>
+                <td>@movie.Title</td>
+                <td>@movie.Genre</td>
+                <td>@movie.Year</td>
+                <td><a href="@movie.IMDBlink" target="_blank">Link</a></td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@movie.Id" class="btn btn-primary btn-sm">Details</a>
+                    <a asp-action="Edit" asp-route-id="@movie.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@movie.Id" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#moviesTable').DataTable({
+                "pageLength": 10
+            });
+        });
+    </script>
+}

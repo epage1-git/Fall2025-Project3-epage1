@@ -1,0 +1,14 @@
+﻿@model Fall2025_Project3_epage1.Models.MovAct
+
+<h2>Delete Relationship</h2>
+
+<p>Are you sure you want to delete this relationship?</p>
+
+<p><strong>Movie:</strong> @Model.Mov.Title</p>
+<p><strong>Actor:</strong> @Model.Act.Name</p>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
