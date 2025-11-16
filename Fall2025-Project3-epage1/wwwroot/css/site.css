@@ -8,6 +8,27 @@ html {
   }
 }
 
+a.nav-link:hover {
+    text-decoration: underline;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #e9f7ff;
+}
+
+h1, h2, h3, h4{
+    margin-bottom: 1rem;
+}
+
+p{
+    line-height: 1.6;
+}
+
+.container{
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
   box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }

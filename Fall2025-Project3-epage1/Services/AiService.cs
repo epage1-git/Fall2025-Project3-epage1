@@ -44,32 +44,20 @@ namespace Fall2025_Project3_epage1.Services;
         return ParseNumberedList(aiText);
     }
 
-    public async Task<List<(string twitUser, string Tweet)>> GetActorTweets(string actName)
+    public async Task<List<string>> GetActorTweets(string actName)
     {
         var aiMessages = new ChatMessage[]
         {
-        new SystemChatMessage(
-            "You will be Twitter's API, Return a JSON array of 5 object each with a 'twitUser' and a 'Tweet', they must begin with '['"
-        ),
         new UserChatMessage(
-           $"Generate 3 short and unique fake tweets about the actor '{actName}', return the reviews as a numbered list, each one on a new line."
+           $"Generate 5 short and unique fake tweets about the actor '{actName}', return the reviews as a numbered list, each one on a new line."
         )
         };
 
         ClientResult<ChatCompletion> result = await _chat.CompleteChatAsync(aiMessages);
 
-        string jsonResult = result.Value.Content[0].Text;
-        JsonArray json = JsonNode.Parse(jsonResult)!.AsArray();
+        string aiText = result.Value.Content[0].Text;
 
-        List<(string twitUser, string Tweet)> list = new();
-
-        foreach(var item in json)
-        {
-            string user = item?["username"]?.ToString() ?? "";
-            string tweet = item?["tweet"]?.ToString() ?? "";
-            list.Add((user, tweet));
-        }
-        return list;
+        return ParseNumberedList(aiText);
     }
 
     private List<string> ParseNumberedList(string aiText)

@@ -3,13 +3,13 @@
 }
 
 
-    <h1 class="display-4">Welcome!</h1>
-    <p>
-        Within this site, you will be able to index, view, create, edit, and delete movies / actors.
-        AI - generated movie reviews and actor tweets with sentiment analysis will be provided.
+    <h1 class="d-flex flex-column justify-content-center align-items-center text-center">Welcome!</h1>
+    <p class="lead mb-4">
+        Within this site you will be able to index, view, create, edit, and delete movies, actors, and their corresponding relationships.
+        AI generated movie reviews and tweets about the actor with sentiment analysis will be generated within the "details" action of the corresponding movie/actor.
     </p>
 
-    <div>
+<div class="d-flex justify-content-center gap-3 mt-4">
         <a asp-controller="Movies" asp-action="Index" class="btn btn-primary">Movies</a>
         <a asp-controller="Actors" asp-action="Index" class="btn btn-secondary">Actors</a>
         <a asp-controller="MovAct" asp-action="Index" class="btn btn-info">Relationships</a>

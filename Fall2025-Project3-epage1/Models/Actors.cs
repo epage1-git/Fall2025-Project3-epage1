@@ -7,7 +7,7 @@
         public string Gender { get; set; }
         public int Age { get; set; }
         public string IMDBlink { get; set; }
-        public byte[] Photo { get; set; }
+        public byte[]? Photo { get; set; }
         public ICollection<MovAct> MovActors { get; set; } = new List<MovAct>();
     }
 }

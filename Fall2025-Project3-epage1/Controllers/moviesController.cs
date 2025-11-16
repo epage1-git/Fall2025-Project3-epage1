@@ -22,7 +22,7 @@ namespace Fall2025_Project3_epage1.Controllers
         }
         public async Task<IActionResult> Index()
         {
-            var movies = await _context.Movies.ToListAsync();
+            var movies = await _context.Movies.Include(m => m.MovActors).ThenInclude(ma => ma.Act).ToListAsync();
             return View(movies);
         }
         public async Task<IActionResult> Details(int? id)
@@ -121,7 +121,7 @@ namespace Fall2025_Project3_epage1.Controllers
                 {
                     using var ms = new MemoryStream();
                     await postFile.CopyToAsync(ms);
-                    movies.Poster = ms.ToArray();
+                    movExists.Poster = ms.ToArray();
                 }
 
                 await _context.SaveChangesAsync();
